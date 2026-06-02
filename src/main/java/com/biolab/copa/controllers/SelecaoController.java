@@ -1,0 +1,40 @@
+package com.biolab.copa.controllers;
+
+import com.biolab.copa.entities.Selecao;
+import com.biolab.copa.repositories.SelecaoRepository;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class SelecaoController {
+    private final SelecaoRepository selecaoRepository;
+
+    public SelecaoController(SelecaoRepository selecaoRepository) {
+        this.selecaoRepository = selecaoRepository;
+    }
+    @PostMapping
+    public String criarSelecao(@RequestBody Selecao selecao){
+        Selecao s = new Selecao(selecao.getNome(), selecao.getUniforme(), selecao.getMascote());
+
+        selecaoRepository.save(s);
+        return "Véri Gudi!!!!!!!!";
+    }
+
+    @PostMapping(value = "/teste")
+    public Selecao criarSelecao1(@RequestBody Selecao selecao){
+        Selecao s = new Selecao(selecao.getNome(), selecao.getUniforme(), selecao.getMascote());
+
+        selecaoRepository.save(s);
+        return s;
+    }
+
+    @GetMapping
+    public Selecao pegarSelecao(@RequestBody Selecao selecao){
+        Selecao s = new Selecao(selecao.getNome(), selecao.getUniforme(), selecao.getMascote());
+
+        selecaoRepository.save(s);
+        return s;
+    }
+}
